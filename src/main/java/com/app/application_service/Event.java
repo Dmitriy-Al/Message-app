@@ -1,11 +1,11 @@
 package com.app.application_service;
 
-import org.springframework.stereotype.Component;
-
-@Component
 public class Event {
 
-    private final Message message;
+    private Message message;
+
+    public Event() {
+    }
 
     public Event(Message message) {
         this.message = message;
@@ -15,4 +15,7 @@ public class Event {
         return message;
     }
 
+    public void setMessage(Message message) {
+        this.message = message;
+    }
 }

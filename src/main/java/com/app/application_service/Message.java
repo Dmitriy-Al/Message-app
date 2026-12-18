@@ -1,17 +1,12 @@
 package com.app.application_service;
 
-import org.springframework.stereotype.Component;
 
-@Component
 public class Message {
+    private String text;
 
-    private String Text;
+    public Message() {}
 
-    public String getText() {
-        return Text;
-    }
+    public String getText() { return text; }
 
-    public void setText(String text) {
-        this.Text = text;
-    }
+    public void setText(String text) { this.text = text; }
 }
