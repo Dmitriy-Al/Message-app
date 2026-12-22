@@ -17,14 +17,21 @@ public class MessageService implements CommandLineRunner {
 
     public void run(String @NonNull ... args) {
         System.out.println("START\n");
-       Scanner scanner = new Scanner(System.in);
+        Scanner intScanner = new Scanner(System.in);
+        Scanner keytScanner = new Scanner(System.in);
+        Scanner textScanner = new Scanner(System.in);
 
-       while (true) {
-           System.out.println("Enter message:");
-           String message = scanner.nextLine();
-           kafkaProducerService.sendEvent(message);
-       }
+        while (true) {
+            System.out.println("\nВведите номер партиции");
+            Integer partition = intScanner.nextInt();
+            System.out.println("Номер партиции = " + partition + " Введите текст - ключ");
+            String key = keytScanner.nextLine();
+            System.out.println("Номер партиции = " + partition + ", ключ = " + key + "Введите сообщение");
+            String message = textScanner.nextLine();
 
+            // Отправка сообщения в Kafka
+            kafkaProducerService.sendEvent(partition, key, message);
+        }
     }
 
 }

@@ -7,10 +7,6 @@ public class Event {
     public Event() {
     }
 
-    public Event(Message message) {
-        this.message = message;
-    }
-
     public Message getMessage() {
         return message;
     }
